@@ -1,0 +1,31 @@
+
+name: Unpack Android Project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract project ZIP
+        run: |
+          unzip -o Sada-e-Mehfil-Phone-Workflow.zip
+          cp -a Sada-e-Mehfil/. .
+          rm Sada-e-Mehfil-Phone-Workflow.zip
+          rmdir Sada-e-Mehfil 2>/dev/null || true
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Sada-e-Mehfil Android project"
+          git push
+          
